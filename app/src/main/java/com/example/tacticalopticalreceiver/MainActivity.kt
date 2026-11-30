@@ -90,7 +90,6 @@ class MainActivity : AppCompatActivity() {
             )
         }
 
-        // כותרת בראש המסך: "מדמה אול"ר"
         val tvHeader = TextView(this).apply {
             text = "מדמה אול\"ר"
             textSize = 24f
@@ -132,7 +131,6 @@ class MainActivity : AppCompatActivity() {
         }
         contentArea.addView(tvLiveStatus)
 
-        // חלונית התוצאה המיושרת והמאומתת
         resultContainer = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(Color.rgb(18, 24, 32))
@@ -185,7 +183,6 @@ class MainActivity : AppCompatActivity() {
         mainColumn.addView(contentArea)
         rootFrame.addView(mainColumn)
 
-        // כפתור קטן בצד ימין למטה להפעלת הצילום והעיבוד
         fabScanAction = FloatingActionButton(this).apply {
             size = FloatingActionButton.SIZE_MINI
             setImageResource(android.R.drawable.ic_menu_camera)
@@ -333,12 +330,14 @@ class MainActivity : AppCompatActivity() {
             return null
         }
 
-        val markerMap = mutableMapOf<Int, Array<Point>>()
+        val markerMap = mutableMapOf<Int, Array<org.opencv.core.Point>>()
         for (i in 0 until ids.rows()) {
             val id = ids.get(i, 0)[0].toInt()
             if (id in 0..3) {
                 val cMat = corners[i]
-                markerMap[id] = Array(4) { idx -> Point(cMat.get(0, idx)[0], cMat.get(0, idx)[1]) }
+                markerMap[id] = Array(4) { idx ->
+                    org.opencv.core.Point(cMat.get(0, idx)[0], cMat.get(0, idx)[1])
+                }
             }
         }
 
@@ -354,10 +353,10 @@ class MainActivity : AppCompatActivity() {
             markerMap[3]!![1]
         )
         val dstPoints = MatOfPoint2f(
-            Point(0.0, 0.0),
-            Point(outW.toDouble(), 0.0),
-            Point(outW.toDouble(), outH.toDouble()),
-            Point(0.0, outH.toDouble())
+            org.opencv.core.Point(0.0, 0.0),
+            org.opencv.core.Point(outW.toDouble(), 0.0),
+            org.opencv.core.Point(outW.toDouble(), outH.toDouble()),
+            org.opencv.core.Point(0.0, outH.toDouble())
         )
 
         val transform = Imgproc.getPerspectiveTransform(srcPoints, dstPoints)
